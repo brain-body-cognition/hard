@@ -1,0 +1,3523 @@
+{
+  "datasets": {
+    "fields": [
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "name",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "description",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "dataset_doi",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "native_format",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "native_format_version",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "dataset_id"
+    ],
+    "unique": [],
+    "fk": [],
+    "description": "Stable source dataset namespace, independent of release and publication. Share a dataset_id across archives only where authoritative evidence establishes the same upstream dataset; preserve original local aliases and their source locators in source evidence. Ambiguous datasets or versions retain distinct identities until equivalence is evidenced."
+  },
+  "dataset_versions": {
+    "fields": [
+      {
+        "name": "dataset_version_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "version",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "dataset_version_id"
+    ],
+    "unique": [
+      [
+        "dataset_id",
+        "source_id"
+      ]
+    ],
+    "fk": [
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "table": "datasets",
+        "target_columns": [
+          "dataset_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Exact upstream snapshot, pinned by source; version string optional if source hash/revision identifies it. Distinct versions do not create new datasets or independent samples."
+  },
+  "dataset_aliases": {
+    "fields": [
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "archive_name",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_namespace",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "archive_name",
+      "source_namespace",
+      "source_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "table": "datasets",
+        "target_columns": [
+          "dataset_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Indexed original archive/source labels; authoritative resolution only, one canonical dataset per scoped alias."
+  },
+  "publications": {
+    "fields": [
+      {
+        "name": "publication_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "title",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "doi",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "citation",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "url",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "publication_year",
+        "type": "I",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "publication_id"
+    ],
+    "unique": [],
+    "fk": [],
+    "description": "One bibliographic work; source versions linked below. DOI not required."
+  },
+  "sources": {
+    "fields": [
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_type",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "publication_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "title",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "url",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "revision",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "sha256",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "local_ref",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at",
+        "type": "T",
+        "nullable": true
+      },
+      {
+        "name": "licence",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "access",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "source_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "table": "datasets",
+        "target_columns": [
+          "dataset_id"
+        ]
+      },
+      {
+        "columns": [
+          "publication_id"
+        ],
+        "table": "publications",
+        "target_columns": [
+          "publication_id"
+        ]
+      }
+    ],
+    "description": "Exact source artifact/version (dataset, member, article/preprint, supplement, code, protocol, output); preserve original locator and rights. sha256 if known = 64 hex digits. Distinct dataset_id and source_id permit stable namespace across refreshed artifacts."
+  },
+  "source_links": {
+    "fields": [
+      {
+        "name": "from_source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "to_source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "relation",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "from_source_id",
+      "to_source_id",
+      "relation"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "from_source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      },
+      {
+        "columns": [
+          "to_source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Source graph; use exact DataCite relationType where applicable (IsPartOf, IsVersionOf, IsSupplementTo, IsDerivedFrom), source-local typed relationships only if not represented. No implied participant identity."
+  },
+  "studies": {
+    "fields": [
+      {
+        "name": "study_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "title",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "description",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "study_type",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "study_id"
+    ],
+    "unique": [],
+    "fk": [],
+    "description": "One identifiable research study, distinct from a dataset or publication. Not necessarily experimental."
+  },
+  "study_sources": {
+    "fields": [
+      {
+        "name": "study_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "relation",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_scope",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "study_id",
+      "source_id",
+      "relation"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "study_id"
+        ],
+        "table": "studies",
+        "target_columns": [
+          "study_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Many-to-many study/source relationships; scope describes source portion. Material claims carry evidence."
+  },
+  "experiments": {
+    "fields": [
+      {
+        "name": "experiment_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "study_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "experiment_label",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "description",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "design",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "experiment_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "study_id"
+        ],
+        "table": "studies",
+        "target_columns": [
+          "study_id"
+        ]
+      }
+    ],
+    "description": "Documented experimental or measurement protocol within study. Optional entity, not fabricated."
+  },
+  "samples": {
+    "fields": [
+      {
+        "name": "sample_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "study_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "experiment_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "parent_sample_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "sample_label",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "sample_role",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "unit_of_analysis",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "n_enrolled",
+        "type": "I",
+        "nullable": true
+      },
+      {
+        "name": "n_analysed",
+        "type": "I",
+        "nullable": true
+      },
+      {
+        "name": "selection_rule",
+        "type": "L",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "sample_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "study_id"
+        ],
+        "table": "studies",
+        "target_columns": [
+          "study_id"
+        ]
+      },
+      {
+        "columns": [
+          "experiment_id"
+        ],
+        "table": "experiments",
+        "target_columns": [
+          "experiment_id"
+        ]
+      },
+      {
+        "columns": [
+          "parent_sample_id"
+        ],
+        "table": "samples",
+        "target_columns": [
+          "sample_id"
+        ]
+      }
+    ],
+    "description": "Actual sample or analytic subset; counts are nonnegative, study/experiment scopes agree. Parent subset only when evidenced. A paper-only sample need not have participant members."
+  },
+  "populations": {
+    "fields": [
+      {
+        "name": "population_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "study_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "sample_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "description",
+        "type": "L",
+        "nullable": false
+      },
+      {
+        "name": "eligibility",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "recruitment",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "clinical_status",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "setting",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "population_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "study_id"
+        ],
+        "table": "studies",
+        "target_columns": [
+          "study_id"
+        ]
+      },
+      {
+        "columns": [
+          "sample_id"
+        ],
+        "table": "samples",
+        "target_columns": [
+          "sample_id"
+        ]
+      }
+    ],
+    "description": "Source-supported population description; optional sample scope agrees with study. Allow multiple descriptions at documented scope, no required demographic classification."
+  },
+  "participants": {
+    "fields": [
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "participant_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "age",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "sex",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "handedness",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "attrs_json",
+        "type": "L",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "dataset_id",
+      "participant_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "table": "datasets",
+        "target_columns": [
+          "dataset_id"
+        ]
+      }
+    ],
+    "description": "One identified participant within dataset; participant_id is sub-<label>; age in years, with reference time/source captured in assertions. Sex and handedness use BIDS categories when the source meaning supports them; otherwise null and preserve original. BIDS exports apply its privacy rule for age; native authorised records preserve original values and rights."
+  },
+  "sessions": {
+    "fields": [
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "participant_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "session_id",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "dataset_id",
+      "participant_id",
+      "session_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "dataset_id",
+          "participant_id"
+        ],
+        "table": "participants",
+        "target_columns": [
+          "dataset_id",
+          "participant_id"
+        ]
+      }
+    ],
+    "description": "One documented participant session, session_id is ses-<label>. No session fabricated from a run or arbitrary grouping."
+  },
+  "participant_records": {
+    "fields": [
+      {
+        "name": "participant_record_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "participant_id",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "participant_record_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "table": "datasets",
+        "target_columns": [
+          "dataset_id"
+        ]
+      },
+      {
+        "columns": [
+          "dataset_id",
+          "participant_id"
+        ],
+        "table": "participants",
+        "target_columns": [
+          "dataset_id",
+          "participant_id"
+        ]
+      }
+    ],
+    "description": "Stable canonical source-record identity, not a person. Verified participant link nullable. Multiple record identities may map to one identified participant."
+  },
+  "participant_record_keys": {
+    "fields": [
+      {
+        "name": "participant_record_key_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "participant_record_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_version_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_namespace",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_record",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_person",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "attrs_json",
+        "type": "L",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "participant_record_key_id"
+    ],
+    "unique": [
+      [
+        "dataset_version_id",
+        "source_namespace",
+        "source_record"
+      ]
+    ],
+    "fk": [
+      {
+        "columns": [
+          "participant_record_id"
+        ],
+        "table": "participant_records",
+        "target_columns": [
+          "participant_record_id"
+        ]
+      },
+      {
+        "columns": [
+          "dataset_version_id"
+        ],
+        "table": "dataset_versions",
+        "target_columns": [
+          "dataset_version_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Preserve exact native key, verified source person key if supplied, source artifact and version-scoped attributes. Dataset agrees with record. Repeated import of same key is idempotent; across snapshots/namespaces only evidence establishes continuity, otherwise distinct unresolved records with explicit links. Never merge based on a matching string or create duplicate resolved participants because a release changed."
+  },
+  "sample_members": {
+    "fields": [
+      {
+        "name": "sample_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "participant_id",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "sample_id",
+      "dataset_id",
+      "participant_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "sample_id"
+        ],
+        "table": "samples",
+        "target_columns": [
+          "sample_id"
+        ]
+      },
+      {
+        "columns": [
+          "dataset_id",
+          "participant_id"
+        ],
+        "table": "participants",
+        "target_columns": [
+          "dataset_id",
+          "participant_id"
+        ]
+      }
+    ],
+    "description": "Identified participant membership only, never extrapolated from a count."
+  },
+  "person_links": {
+    "fields": [
+      {
+        "name": "from_record_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "from_scope",
+        "type": "L",
+        "nullable": false
+      },
+      {
+        "name": "to_record_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "to_scope",
+        "type": "L",
+        "nullable": false
+      },
+      {
+        "name": "relation",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "from_record_id",
+      "from_scope",
+      "to_record_id",
+      "to_scope",
+      "relation"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "from_record_id"
+        ],
+        "table": "participant_records",
+        "target_columns": [
+          "participant_record_id"
+        ]
+      },
+      {
+        "columns": [
+          "to_record_id"
+        ],
+        "table": "participant_records",
+        "target_columns": [
+          "participant_record_id"
+        ]
+      }
+    ],
+    "description": "Reuse HERA's evidence-bearing qualified endpoint relation, including language. Preserve ordinal grade and verification date as original evidence."
+  },
+  "sample_links": {
+    "fields": [
+      {
+        "name": "from_sample_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "to_sample_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "relation",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "overlap_n",
+        "type": "I",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "from_sample_id",
+      "to_sample_id",
+      "relation"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "from_sample_id"
+        ],
+        "table": "samples",
+        "target_columns": [
+          "sample_id"
+        ]
+      },
+      {
+        "columns": [
+          "to_sample_id"
+        ],
+        "table": "samples",
+        "target_columns": [
+          "sample_id"
+        ]
+      }
+    ],
+    "description": "Known sample dependence, overlap or disjointness, not inferred from missing links."
+  },
+  "measurements": {
+    "fields": [
+      {
+        "name": "measurement_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "measurement_kind",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "study_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "experiment_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "name",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "description",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "unit",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "scale",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "instrument",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "observation_grain",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "transform",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "construct_uri",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "measurement_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "table": "datasets",
+        "target_columns": [
+          "dataset_id"
+        ]
+      },
+      {
+        "columns": [
+          "study_id"
+        ],
+        "table": "studies",
+        "target_columns": [
+          "study_id"
+        ]
+      },
+      {
+        "columns": [
+          "experiment_id"
+        ],
+        "table": "experiments",
+        "target_columns": [
+          "experiment_id"
+        ]
+      }
+    ],
+    "description": "Acquired variable (`acquired`): dataset required, definition stable across studies and source versions only with evidence of identical operation/units/grain; source fields mapped through measurement_sources. Study/experiment not required. Analysis outcome (`analysis_definition`): study required, experiment optional, outcome operational definition and transformation explicit. Its acquired inputs are linked by derivation_inputs/measurement_sources where available. An acquired variable and a study-specific derived outcome are different identities, even if named alike; neither is a generic psychological construct."
+  },
+  "measurement_sources": {
+    "fields": [
+      {
+        "name": "mapping_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "measurement_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "native_table",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "native_field",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "locator",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "source_unit",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "mapping_rule",
+        "type": "L",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "mapping_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "measurement_id"
+        ],
+        "table": "measurements",
+        "target_columns": [
+          "measurement_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Actual mapping to a native data field or source location, including conversion when needed. No duplicate measurements per raw occurrence."
+  },
+  "field_definitions": {
+    "fields": [
+      {
+        "name": "field_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "target_table",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "json_container",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "field_name",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "long_name",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "description",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "units",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "levels_json",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "term_url",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_file",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "evidence_tier",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "field_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "table": "datasets",
+        "target_columns": [
+          "dataset_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Reuse HARP's existing field definition names and meaning, with stable IDs and source FK. BIDS LongName, Description, Units, Levels and TermURL map exactly to these semantics. Psych-DS variableMeasured entries supply dictionary metadata, not necessarily outcome definitions."
+  },
+  "observation_units": {
+    "fields": [
+      {
+        "name": "observation_unit_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_version_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "participant_record_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "participant_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "session_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "experiment_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "parent_observation_unit_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "unit_kind",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "native_record_key",
+        "type": "L",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "observation_unit_id"
+    ],
+    "unique": [
+      [
+        "source_id",
+        "native_record_key",
+        "unit_kind"
+      ]
+    ],
+    "fk": [
+      {
+        "columns": [
+          "dataset_version_id"
+        ],
+        "table": "dataset_versions",
+        "target_columns": [
+          "dataset_version_id"
+        ]
+      },
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "table": "datasets",
+        "target_columns": [
+          "dataset_id"
+        ]
+      },
+      {
+        "columns": [
+          "participant_record_id"
+        ],
+        "table": "participant_records",
+        "target_columns": [
+          "participant_record_id"
+        ]
+      },
+      {
+        "columns": [
+          "experiment_id"
+        ],
+        "table": "experiments",
+        "target_columns": [
+          "experiment_id"
+        ]
+      },
+      {
+        "columns": [
+          "parent_observation_unit_id"
+        ],
+        "table": "observation_units",
+        "target_columns": [
+          "observation_unit_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      },
+      {
+        "columns": [
+          "dataset_id",
+          "participant_id"
+        ],
+        "table": "participants",
+        "target_columns": [
+          "dataset_id",
+          "participant_id"
+        ]
+      },
+      {
+        "columns": [
+          "dataset_id",
+          "participant_id",
+          "session_id"
+        ],
+        "table": "sessions",
+        "target_columns": [
+          "dataset_id",
+          "participant_id",
+          "session_id"
+        ]
+      }
+    ],
+    "description": "Real source acquisition or occurrence context, such as run, trial, display. Version/dataset/person/session/parent scopes agree where known; parent graph acyclic, session requires identified participant, native record link may be unresolved. No invented participant or session."
+  },
+  "time_references": {
+    "fields": [
+      {
+        "name": "time_reference_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "observation_unit_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "native_reference_key",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "native_clock_key",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "native_locator",
+        "type": "L",
+        "nullable": false
+      },
+      {
+        "name": "origin_description",
+        "type": "L",
+        "nullable": false
+      },
+      {
+        "name": "time_unit",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "time_scale",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "time_offset",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "grid_kind",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "fs_hz",
+        "type": "F",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "time_reference_id"
+    ],
+    "unique": [
+      [
+        "observation_unit_id",
+        "source_id",
+        "native_reference_key"
+      ]
+    ],
+    "fk": [
+      {
+        "columns": [
+          "observation_unit_id"
+        ],
+        "table": "observation_units",
+        "target_columns": [
+          "observation_unit_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Scoped reference definition resolved to actual native clock metadata. Preserve original clock, unit, offset/grid and source locator; conversion to seconds only when supported. HARP's run time_reference_id and channel clock_id, time_scale/time_offset and fs_hz establish the applicable mapping. Regular grid only if documented; irregular grid stays native."
+  },
+  "events": {
+    "fields": [
+      {
+        "name": "event_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "observation_unit_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "onset",
+        "type": "F",
+        "nullable": false
+      },
+      {
+        "name": "duration",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "trial_type",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "response_time",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "HED",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "stim_file",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "time_reference_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "event_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "observation_unit_id"
+        ],
+        "table": "observation_units",
+        "target_columns": [
+          "observation_unit_id"
+        ]
+      },
+      {
+        "columns": [
+          "time_reference_id"
+        ],
+        "table": "time_references",
+        "target_columns": [
+          "time_reference_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Actual timed marker on identified clock. Exact [BIDS event](https://bids-specification.readthedocs.io/en/v1.11.2/modality-agnostic-files/events.html) meanings where applicable: seconds, origin explicitly known, nonnegative duration; negative onset permitted. Export only after native BIDS validation; nullable duration here means unavailable in source. HED as versioned valid tag text; native annotation sidecar retained. No conversion of word order to time."
+  },
+  "outcomes": {
+    "fields": [
+      {
+        "name": "outcome_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "measurement_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "observation_unit_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "sample_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "value",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "value_text",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "native_record_key",
+        "type": "L",
+        "nullable": false
+      },
+      {
+        "name": "value_status",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "outcome_id"
+    ],
+    "unique": [
+      [
+        "source_id",
+        "native_record_key",
+        "measurement_id"
+      ]
+    ],
+    "fk": [
+      {
+        "columns": [
+          "measurement_id"
+        ],
+        "table": "measurements",
+        "target_columns": [
+          "measurement_id"
+        ]
+      },
+      {
+        "columns": [
+          "observation_unit_id"
+        ],
+        "table": "observation_units",
+        "target_columns": [
+          "observation_unit_id"
+        ]
+      },
+      {
+        "columns": [
+          "sample_id"
+        ],
+        "table": "samples",
+        "target_columns": [
+          "sample_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "One unique source scalar outcome, not a copy of each native sample or derived statistic. Exactly documented observation/sample scope; numeric vs categorical source scale, original value preserved in provenance."
+  },
+  "outcome_links": {
+    "fields": [
+      {
+        "name": "outcome_link_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "outcome_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "observation_unit_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "assignment_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "relation",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "native_key",
+        "type": "L",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "outcome_link_id"
+    ],
+    "unique": [
+      [
+        "outcome_id",
+        "observation_unit_id",
+        "assignment_id",
+        "relation"
+      ]
+    ],
+    "fk": [
+      {
+        "columns": [
+          "outcome_id"
+        ],
+        "table": "outcomes",
+        "target_columns": [
+          "outcome_id"
+        ]
+      },
+      {
+        "columns": [
+          "observation_unit_id"
+        ],
+        "table": "observation_units",
+        "target_columns": [
+          "observation_unit_id"
+        ]
+      },
+      {
+        "columns": [
+          "assignment_id"
+        ],
+        "table": "assignments",
+        "target_columns": [
+          "assignment_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Evidence-bearing many-to-many exposure/observation linkage borrowed from HERA; assignment optional when source design ID identifies a context but condition is unresolved. If assignment supplied, its scope agrees with context. Linking does not create a new outcome."
+  },
+  "evidence_documents": {
+    "fields": [
+      {
+        "name": "evidence_document_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "hed_schema_version",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "payload",
+        "type": "L",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "evidence_document_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Native HED model or extraction record using exact upstream evidence fragment. Payload original representation."
+  },
+  "evidence_sources": {
+    "fields": [
+      {
+        "name": "evidence_document_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "local_source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "evidence_document_id",
+      "local_source_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "evidence_document_id"
+        ],
+        "table": "evidence_documents",
+        "target_columns": [
+          "evidence_document_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Resolve HED local source string to pinned source artifact. No changes to HED object."
+  },
+  "assertions": {
+    "fields": [
+      {
+        "name": "assertion_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "entity_table",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "entity_key",
+        "type": "L",
+        "nullable": false
+      },
+      {
+        "name": "field_name",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "evidence_document_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "hed_evidence",
+        "type": "L",
+        "nullable": false
+      },
+      {
+        "name": "hed_answer",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "basis",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "original_value",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "locator_unavailable_reason",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "method",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "reviewed_by",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "reviewed_at",
+        "type": "T",
+        "nullable": true
+      },
+      {
+        "name": "status",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "assertion_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "evidence_document_id"
+        ],
+        "table": "evidence_documents",
+        "target_columns": [
+          "evidence_document_id"
+        ]
+      }
+    ],
+    "description": "Attach exact HED evidence to typed field/row or supported group of direct imports. Basis (stated/inferred/assumed/empty) unchanged; method separate. Preserve source numeric/literal value and exact passage/locator; original HED answer if present; status proposed/accepted/disputed/rejected."
+  },
+  "derivations": {
+    "fields": [
+      {
+        "name": "derivation_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "activity_type",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "code_source_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "software",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "software_version",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "parameters",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "executed_at",
+        "type": "T",
+        "nullable": true
+      },
+      {
+        "name": "output_source_id",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "derivation_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "code_source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      },
+      {
+        "columns": [
+          "output_source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Actual computation, distinct from source assertion; no new HED basis called calculated."
+  },
+  "derivation_inputs": {
+    "fields": [
+      {
+        "name": "input_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "derivation_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "entity_table",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "entity_key",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "locator",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "selection",
+        "type": "L",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "input_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "derivation_id"
+        ],
+        "table": "derivations",
+        "target_columns": [
+          "derivation_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Direct input field/row/range and actual selection, including native clock when applicable."
+  },
+  "derived_fields": {
+    "fields": [
+      {
+        "name": "derivation_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "entity_table",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "entity_key",
+        "type": "L",
+        "nullable": false
+      },
+      {
+        "name": "field_name",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "derivation_id",
+      "entity_table",
+      "entity_key",
+      "field_name"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "derivation_id"
+        ],
+        "table": "derivations",
+        "target_columns": [
+          "derivation_id"
+        ]
+      }
+    ],
+    "description": "Connect specific derived field to actual calculation. A reported t remains reported when a new SE is derived from it."
+  },
+  "releases": {
+    "fields": [
+      {
+        "name": "release_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "archive_name",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "version",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "distribution",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "revision",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "schema_version",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "schema_fingerprint",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "installed_schema_fingerprint",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "manifest_source_id",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "release_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "manifest_source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Exact logical and installed release edition. Shared contract version separate from native archive release version."
+  },
+  "release_coverage": {
+    "fields": [
+      {
+        "name": "coverage_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "release_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "table_name",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "availability",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "scope",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "detail",
+        "type": "L",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "coverage_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "release_id"
+        ],
+        "table": "releases",
+        "target_columns": [
+          "release_id"
+        ]
+      },
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "table": "datasets",
+        "target_columns": [
+          "dataset_id"
+        ]
+      }
+    ],
+    "description": "Actual coverage including present, withheld, unavailable, not_collected, known_none. Scope describes relation or subset; no inference from empty relation. Manifest and coverage agree."
+  },
+  "tasks": {
+    "fields": [
+      {
+        "name": "task_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "study_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "experiment_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "task_name",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "task_description",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "instructions",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "protocol_summary",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "hed_task_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "hed_variant_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "hed_model_source_id",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "task_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "study_id"
+        ],
+        "table": "studies",
+        "target_columns": [
+          "study_id"
+        ]
+      },
+      {
+        "columns": [
+          "experiment_id"
+        ],
+        "table": "experiments",
+        "target_columns": [
+          "experiment_id"
+        ]
+      },
+      {
+        "columns": [
+          "hed_model_source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Actual study task, not standard paradigm alone. Source BIDS TaskName/TaskDescription/Instructions mapped by meaning; HED native semantic links."
+  },
+  "factors": {
+    "fields": [
+      {
+        "name": "factor_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "study_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "experiment_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "task_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "factor_name",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "factor_type",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "design_role",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "variable_type",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "unit",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "factor_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "study_id"
+        ],
+        "table": "studies",
+        "target_columns": [
+          "study_id"
+        ]
+      },
+      {
+        "columns": [
+          "experiment_id"
+        ],
+        "table": "experiments",
+        "target_columns": [
+          "experiment_id"
+        ]
+      },
+      {
+        "columns": [
+          "task_id"
+        ],
+        "table": "tasks",
+        "target_columns": [
+          "task_id"
+        ]
+      }
+    ],
+    "description": "ISA factorName/factorType semantics; local design_role within/between/both/unknown relative to unit, variable_type categorical/continuous/unknown."
+  },
+  "factor_levels": {
+    "fields": [
+      {
+        "name": "level_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "factor_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "level_label",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "value",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "unit",
+        "type": "L",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "level_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "factor_id"
+        ],
+        "table": "factors",
+        "target_columns": [
+          "factor_id"
+        ]
+      }
+    ],
+    "description": "Project distinct ISA FactorValue values and units; preserve original node-to-value association as native payload/key or locator, not infer assignment from level existence. Source values may be numeric, string or ontology annotation."
+  },
+  "conditions": {
+    "fields": [
+      {
+        "name": "condition_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "study_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "experiment_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "task_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "condition_label",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "dataset_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "source_condition",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "protocol_summary",
+        "type": "L",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "condition_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "study_id"
+        ],
+        "table": "studies",
+        "target_columns": [
+          "study_id"
+        ]
+      },
+      {
+        "columns": [
+          "experiment_id"
+        ],
+        "table": "experiments",
+        "target_columns": [
+          "experiment_id"
+        ]
+      },
+      {
+        "columns": [
+          "task_id"
+        ],
+        "table": "tasks",
+        "target_columns": [
+          "task_id"
+        ]
+      },
+      {
+        "columns": [
+          "dataset_id"
+        ],
+        "table": "datasets",
+        "target_columns": [
+          "dataset_id"
+        ]
+      }
+    ],
+    "description": "Source-supported condition/cell. Preserve exact HARP dataset/condition or HERA source condition scope."
+  },
+  "condition_levels": {
+    "fields": [
+      {
+        "name": "condition_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "level_id",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "condition_id",
+      "level_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "condition_id"
+        ],
+        "table": "conditions",
+        "target_columns": [
+          "condition_id"
+        ]
+      },
+      {
+        "columns": [
+          "level_id"
+        ],
+        "table": "factor_levels",
+        "target_columns": [
+          "level_id"
+        ]
+      }
+    ],
+    "description": "Cell-to-factor-level mapping. At most one applicable categorical level per factor per cell."
+  },
+  "assignments": {
+    "fields": [
+      {
+        "name": "assignment_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "condition_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "observation_unit_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "sample_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "participant_record_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "assignment_unit",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "assignment_status",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "assignment_mechanism",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "source_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "native_key",
+        "type": "L",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "assignment_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "condition_id"
+        ],
+        "table": "conditions",
+        "target_columns": [
+          "condition_id"
+        ]
+      },
+      {
+        "columns": [
+          "observation_unit_id"
+        ],
+        "table": "observation_units",
+        "target_columns": [
+          "observation_unit_id"
+        ]
+      },
+      {
+        "columns": [
+          "sample_id"
+        ],
+        "table": "samples",
+        "target_columns": [
+          "sample_id"
+        ]
+      },
+      {
+        "columns": [
+          "participant_record_id"
+        ],
+        "table": "participant_records",
+        "target_columns": [
+          "participant_record_id"
+        ]
+      },
+      {
+        "columns": [
+          "source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Observed or verified assignment/exposure; at least one documented target scope, scopes agree. Preserve HERA assignment_unit/status, do not infer randomisation from crossing. Actual order remains in native occurrence or source evidence."
+  },
+  "contrasts": {
+    "fields": [
+      {
+        "name": "contrast_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "study_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "experiment_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "measurement_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "contrast_name",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "estimand",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "orientation",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "reference_scale",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "contrast_type",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "model_description",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "model_source_id",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "contrast_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "study_id"
+        ],
+        "table": "studies",
+        "target_columns": [
+          "study_id"
+        ]
+      },
+      {
+        "columns": [
+          "experiment_id"
+        ],
+        "table": "experiments",
+        "target_columns": [
+          "experiment_id"
+        ]
+      },
+      {
+        "columns": [
+          "measurement_id"
+        ],
+        "table": "measurements",
+        "target_columns": [
+          "measurement_id"
+        ]
+      },
+      {
+        "columns": [
+          "model_source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "description": "Scientific target; distinguish cell mean, model term, association and omnibus; model artefact preserves exact parameterisation."
+  },
+  "contrast_terms": {
+    "fields": [
+      {
+        "name": "contrast_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "term_order",
+        "type": "I",
+        "nullable": false
+      },
+      {
+        "name": "term_label",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "coefficient",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "condition_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "model_term",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "contrast_id",
+      "term_order"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "contrast_id"
+        ],
+        "table": "contrasts",
+        "target_columns": [
+          "contrast_id"
+        ]
+      },
+      {
+        "columns": [
+          "condition_id"
+        ],
+        "table": "conditions",
+        "target_columns": [
+          "condition_id"
+        ]
+      }
+    ],
+    "description": "Ordered scalar contrast weights; condition and model parameter meanings distinct; null weights when unknown."
+  },
+  "results": {
+    "fields": [
+      {
+        "name": "result_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "measurement_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "sample_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "contrast_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "condition_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "timepoint",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "result_type",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "estimation_parameter",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "estimate_scale",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "standardization",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "model_description",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "test_method",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "observed_direction",
+        "type": "I",
+        "nullable": true
+      },
+      {
+        "name": "result_source_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "source_locator",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "locator_unavailable_reason",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "derivation_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "notes",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "result_alias",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "run_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "result_key",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "result_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "measurement_id"
+        ],
+        "table": "measurements",
+        "target_columns": [
+          "measurement_id"
+        ]
+      },
+      {
+        "columns": [
+          "sample_id"
+        ],
+        "table": "samples",
+        "target_columns": [
+          "sample_id"
+        ]
+      },
+      {
+        "columns": [
+          "contrast_id"
+        ],
+        "table": "contrasts",
+        "target_columns": [
+          "contrast_id"
+        ]
+      },
+      {
+        "columns": [
+          "condition_id"
+        ],
+        "table": "conditions",
+        "target_columns": [
+          "condition_id"
+        ]
+      },
+      {
+        "columns": [
+          "result_source_id"
+        ],
+        "table": "sources",
+        "target_columns": [
+          "source_id"
+        ]
+      },
+      {
+        "columns": [
+          "derivation_id"
+        ],
+        "table": "derivations",
+        "target_columns": [
+          "derivation_id"
+        ]
+      }
+    ],
+    "description": "One source-backed or archive-derived analysis/result for an actual sample; metric and orientation distinguish common target from actual estimate."
+  },
+  "result_statistics": {
+    "fields": [
+      {
+        "name": "statistic_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "result_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "statistic_type",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "value",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "unit",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "lower",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "upper",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "interval_level",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "interval_type",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "operator",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "sidedness",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "df_num",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "df_den",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "original_report",
+        "type": "L",
+        "nullable": true
+      },
+      {
+        "name": "count_unit",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "assertion_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "derivation_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "null_value",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "interval_method",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "statistic_id"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "result_id"
+        ],
+        "table": "results",
+        "target_columns": [
+          "result_id"
+        ]
+      },
+      {
+        "columns": [
+          "assertion_id"
+        ],
+        "table": "assertions",
+        "target_columns": [
+          "assertion_id"
+        ]
+      },
+      {
+        "columns": [
+          "derivation_id"
+        ],
+        "table": "derivations",
+        "target_columns": [
+          "derivation_id"
+        ]
+      }
+    ],
+    "description": "One exact or censored statistical quantity, point or interval; preserve original text and field lineage."
+  },
+  "condition_moments": {
+    "fields": [
+      {
+        "name": "moment_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "result_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "sample_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "condition_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "cell_order",
+        "type": "I",
+        "nullable": false
+      },
+      {
+        "name": "cell_label",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "n",
+        "type": "I",
+        "nullable": true
+      },
+      {
+        "name": "count_unit",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "mean",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "sd",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "unit",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "event_count",
+        "type": "I",
+        "nullable": true
+      },
+      {
+        "name": "exposure_time",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "exposure_unit",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "moment_id"
+    ],
+    "unique": [
+      [
+        "result_id",
+        "cell_order"
+      ]
+    ],
+    "fk": [
+      {
+        "columns": [
+          "result_id"
+        ],
+        "table": "results",
+        "target_columns": [
+          "result_id"
+        ]
+      },
+      {
+        "columns": [
+          "sample_id"
+        ],
+        "table": "samples",
+        "target_columns": [
+          "sample_id"
+        ]
+      },
+      {
+        "columns": [
+          "condition_id"
+        ],
+        "table": "conditions",
+        "target_columns": [
+          "condition_id"
+        ]
+      }
+    ],
+    "description": "One ordered cell in a joint descriptive condition_summary result; shared across contrasts rather than copied. Scientific grain and unit matter."
+  },
+  "condition_covariances": {
+    "fields": [
+      {
+        "name": "covariance_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "moment_id_a",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "moment_id_b",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "covariance_type",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "statistic_type",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "value",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "unit",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "n_pair",
+        "type": "I",
+        "nullable": true
+      },
+      {
+        "name": "count_unit",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "assertion_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "derivation_id",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "covariance_id"
+    ],
+    "unique": [
+      [
+        "moment_id_a",
+        "moment_id_b",
+        "covariance_type",
+        "statistic_type"
+      ]
+    ],
+    "fk": [
+      {
+        "columns": [
+          "moment_id_a"
+        ],
+        "table": "condition_moments",
+        "target_columns": [
+          "moment_id"
+        ]
+      },
+      {
+        "columns": [
+          "moment_id_b"
+        ],
+        "table": "condition_moments",
+        "target_columns": [
+          "moment_id"
+        ]
+      },
+      {
+        "columns": [
+          "assertion_id"
+        ],
+        "table": "assertions",
+        "target_columns": [
+          "assertion_id"
+        ]
+      },
+      {
+        "columns": [
+          "derivation_id"
+        ],
+        "table": "derivations",
+        "target_columns": [
+          "derivation_id"
+        ]
+      }
+    ],
+    "description": "Individual outcome or estimator covariance/correlation for same joint summary; ordered pair, actual pair count; missing not zero."
+  },
+  "result_links": {
+    "fields": [
+      {
+        "name": "from_result_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "to_result_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "relation",
+        "type": "S",
+        "nullable": false
+      }
+    ],
+    "pk": [
+      "from_result_id",
+      "to_result_id",
+      "relation"
+    ],
+    "unique": [],
+    "fk": [
+      {
+        "columns": [
+          "from_result_id"
+        ],
+        "table": "results",
+        "target_columns": [
+          "result_id"
+        ]
+      },
+      {
+        "columns": [
+          "to_result_id"
+        ],
+        "table": "results",
+        "target_columns": [
+          "result_id"
+        ]
+      }
+    ],
+    "description": "Documented relationships between reports, recalculations, corrections, overlapping evidence and descriptive summaries."
+  },
+  "result_covariances": {
+    "fields": [
+      {
+        "name": "result_covariance_id",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "statistic_id_a",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "statistic_id_b",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "statistic_type",
+        "type": "S",
+        "nullable": false
+      },
+      {
+        "name": "value",
+        "type": "F",
+        "nullable": true
+      },
+      {
+        "name": "unit",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "assertion_id",
+        "type": "S",
+        "nullable": true
+      },
+      {
+        "name": "derivation_id",
+        "type": "S",
+        "nullable": true
+      }
+    ],
+    "pk": [
+      "result_covariance_id"
+    ],
+    "unique": [
+      [
+        "statistic_id_a",
+        "statistic_id_b",
+        "statistic_type"
+      ]
+    ],
+    "fk": [
+      {
+        "columns": [
+          "statistic_id_a"
+        ],
+        "table": "result_statistics",
+        "target_columns": [
+          "statistic_id"
+        ]
+      },
+      {
+        "columns": [
+          "statistic_id_b"
+        ],
+        "table": "result_statistics",
+        "target_columns": [
+          "statistic_id"
+        ]
+      },
+      {
+        "columns": [
+          "assertion_id"
+        ],
+        "table": "assertions",
+        "target_columns": [
+          "assertion_id"
+        ]
+      },
+      {
+        "columns": [
+          "derivation_id"
+        ],
+        "table": "derivations",
+        "target_columns": [
+          "derivation_id"
+        ]
+      }
+    ],
+    "description": "Sampling covariance/correlation between exact identified estimates at their actual scales, not covariance of participant outcomes."
+  }
+}

@@ -1,0 +1,347 @@
+[
+  {
+    "DOI": "10.1007/s11145-017-9781-x",
+    "URL": "https://doi.org/10.1007/s11145-017-9781-x",
+    "author": [
+      {
+        "family": "Follmer",
+        "given": "D. Jake"
+      },
+      {
+        "family": "Fang",
+        "given": "Shin-Yi"
+      },
+      {
+        "family": "Clariana",
+        "given": "Roy B."
+      },
+      {
+        "family": "Meyer",
+        "given": "Bonnie J. F."
+      },
+      {
+        "family": "Li",
+        "given": "Ping"
+      }
+    ],
+    "container-title": "Reading and Writing",
+    "id": "follmer2018stem",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "page": "185-214",
+    "title": "What predicts adult readers’ understanding of STEM texts?",
+    "type": "article-journal",
+    "volume": "31"
+  },
+  {
+    "DOI": "10.1016/j.jneuroling.2018.03.005",
+    "URL": "https://doi.org/10.1016/j.jneuroling.2018.03.005",
+    "author": [
+      {
+        "family": "Li",
+        "given": "Ping"
+      },
+      {
+        "family": "Clariana",
+        "given": "Roy B."
+      }
+    ],
+    "container-title": "Journal of Neurolinguistics",
+    "id": "li2019readingcomprehension",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "page": "94-105",
+    "title": "Reading comprehension in L1 and L2: An integrative approach",
+    "type": "article-journal",
+    "volume": "50"
+  },
+  {
+    "DOI": "10.18112/openneuro.ds003872.v1.0.0",
+    "URL": "https://doi.org/10.18112/openneuro.ds003872.v1.0.0",
+    "author": [
+      {
+        "family": "Li",
+        "given": "Ping"
+      },
+      {
+        "family": "Hsu",
+        "given": "Chun-Ting"
+      },
+      {
+        "family": "Schloss",
+        "given": "Ben"
+      },
+      {
+        "family": "Yu",
+        "given": "Anya"
+      },
+      {
+        "family": "Ma",
+        "given": "Lindsey"
+      },
+      {
+        "family": "Scotto",
+        "given": "Marissa"
+      },
+      {
+        "family": "Seyfried",
+        "given": "Friederike"
+      },
+      {
+        "family": "Gu",
+        "given": "Chanyuan"
+      }
+    ],
+    "id": "li2021readingbrainl2",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "publisher": "OpenNeuro",
+    "title": "The Reading Brain Project L2 Adults",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.1109/CIC.2000.898505",
+    "URL": "https://doi.org/10.1109/CIC.2000.898505",
+    "author": [
+      {
+        "family": "Penzel",
+        "given": "T."
+      },
+      {
+        "family": "Moody",
+        "given": "G. B."
+      },
+      {
+        "family": "Mark",
+        "given": "R. G."
+      },
+      {
+        "family": "Goldberger",
+        "given": "A. L."
+      },
+      {
+        "family": "Peter",
+        "given": "J. H."
+      }
+    ],
+    "container-title": "Computers in cardiology 2000",
+    "id": "penzel2000apneaecg",
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "page": "255-258",
+    "publisher": "IEEE",
+    "title": "The Apnea-ECG database",
+    "type": "paper-conference",
+    "volume": "27"
+  },
+  {
+    "DOI": "10.13026/C23W2R",
+    "URL": "https://doi.org/10.13026/C23W2R",
+    "author": [
+      {
+        "family": "Penzel",
+        "given": "Thomas"
+      },
+      {
+        "family": "Moody",
+        "given": "George B."
+      },
+      {
+        "family": "Mark",
+        "given": "Roger G."
+      },
+      {
+        "family": "Goldberger",
+        "given": "Ary L."
+      },
+      {
+        "family": "Peter",
+        "given": "J. Hermann"
+      }
+    ],
+    "id": "penzel2000apneaecgdb",
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "Apnea-ECG Database",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.1109/TBME.2016.2613124",
+    "URL": "https://doi.org/10.1109/TBME.2016.2613124",
+    "author": [
+      {
+        "family": "Pimentel",
+        "given": "Marco A. F."
+      },
+      {
+        "family": "Johnson",
+        "given": "Alistair E. W."
+      },
+      {
+        "family": "Charlton",
+        "given": "Peter H."
+      },
+      {
+        "family": "Birrenkott",
+        "given": "Drew"
+      },
+      {
+        "family": "Watkinson",
+        "given": "Peter J."
+      },
+      {
+        "family": "Tarassenko",
+        "given": "Lionel"
+      },
+      {
+        "family": "Clifton",
+        "given": "David A."
+      }
+    ],
+    "container-title": "IEEE Transactions on Biomedical Engineering",
+    "id": "pimentel2017respiratoryrate",
+    "issue": "8",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "page": "1914-1923",
+    "title": "Toward a robust estimation of respiratory rate from pulse oximeters",
+    "type": "article-journal",
+    "volume": "64"
+  },
+  {
+    "DOI": "10.13026/C2208R",
+    "URL": "https://doi.org/10.13026/C2208R",
+    "author": [
+      {
+        "family": "Pimentel",
+        "given": "Marco"
+      },
+      {
+        "family": "Johnson",
+        "given": "Alistair Edward William"
+      },
+      {
+        "family": "Charlton",
+        "given": "Peter"
+      },
+      {
+        "family": "Birrenkott",
+        "given": "Drew"
+      },
+      {
+        "family": "Watkinson",
+        "given": "Peter"
+      },
+      {
+        "family": "Tarassenko",
+        "given": "Lionel"
+      },
+      {
+        "family": "Clifton",
+        "given": "David"
+      }
+    ],
+    "id": "pimentel2018bidmcdata",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "publisher": "PhysioNet",
+    "title": "BIDMC PPG and Respiration Dataset",
+    "type": "dataset",
+    "version": "1.0.0"
+  },
+  {
+    "DOI": "10.1038/s44360-026-00096-z",
+    "URL": "https://doi.org/10.1038/s44360-026-00096-z",
+    "author": [
+      {
+        "family": "Pollard",
+        "given": "Tom"
+      },
+      {
+        "family": "Moody",
+        "given": "Benjamin E."
+      },
+      {
+        "family": "Lehman",
+        "given": "Li-wei H."
+      },
+      {
+        "family": "Gow",
+        "given": "Brian J."
+      },
+      {
+        "family": "Fernandes",
+        "given": "Chrystinne"
+      },
+      {
+        "family": "Xie",
+        "given": "Chen"
+      },
+      {
+        "family": "Johnson",
+        "given": "Alistair"
+      },
+      {
+        "family": "Mark",
+        "given": "Roger G."
+      },
+      {
+        "family": "Heldt",
+        "given": "Thomas"
+      }
+    ],
+    "container-title": "Nature Health",
+    "id": "pollard2026physionet",
+    "issue": "8",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "page": "792-795",
+    "title": "PhysioNet as a global platform for biomedical research",
+    "type": "article-journal",
+    "volume": "1"
+  }
+]

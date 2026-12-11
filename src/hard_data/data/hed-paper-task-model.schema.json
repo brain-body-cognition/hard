@@ -1,0 +1,739 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Task model of a paper",
+  "description": "Schema for a file in data/paper_models/: the tasks of one paper, each modeled as a game. Shape only; the values are checked against data/task_game_defs.json, data/task_facet_defs.json and the catalog by src/paper_models.py. An empty string or list means the question is not answered or does not apply.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "template_version",
+    "paper",
+    "coding",
+    "sources",
+    "sessions",
+    "tasks"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "template_version": {
+      "type": "string"
+    },
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "citation",
+        "doi",
+        "pmid",
+        "url",
+        "datasets"
+      ],
+      "properties": {
+        "citation": {
+          "type": "string",
+          "description": "The full citation, as the paper gives it."
+        },
+        "doi": {
+          "type": "string"
+        },
+        "pmid": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "datasets": {
+          "type": "array",
+          "description": "Public datasets of the study, if any.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "repository",
+              "id",
+              "url",
+              "tasks_not_modeled"
+            ],
+            "properties": {
+              "repository": {
+                "type": "string",
+                "description": "Such as OpenNeuro or NEMAR."
+              },
+              "id": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "tasks_not_modeled": {
+                "type": "array",
+                "description": "For a NEMAR dataset: the task labels of the dataset that no task entry of this model covers, each with the reason. Empty for other repositories.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "task_label",
+                    "why"
+                  ],
+                  "properties": {
+                    "task_label": {
+                      "type": "string"
+                    },
+                    "why": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "coding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coded_by",
+        "coded_on",
+        "status"
+      ],
+      "properties": {
+        "coded_by": {
+          "type": "string",
+          "description": "Who filled the file in; name a model as well as a person when one was used."
+        },
+        "coded_on": {
+          "type": "string",
+          "description": "Date, YYYY-MM-DD."
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "reviewed"
+          ]
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "What the model was made from. Every evidence entry names one of these by its id.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "description",
+          "read",
+          "read_on"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^([a-z][a-z0-9_]*)?$",
+            "description": "A short name used by evidence entries: `paper`, `supplement`, `dataset_readme`."
+          },
+          "kind": {
+            "description": "paper: the published paper. supplement: its supplementary material. dataset_file: a file of a public dataset (README, sidecar, participants file). task_code: the code that ran the task. other: anything else.",
+            "enum": [
+              "",
+              "paper",
+              "supplement",
+              "dataset_file",
+              "task_code",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "What it is and where it was found: a file name, a URL, a dataset id."
+          },
+          "read": {
+            "description": "full_text: read whole. fragments: only parts were seen. not_read: known to exist and not read.",
+            "enum": [
+              "",
+              "full_text",
+              "fragments",
+              "not_read"
+            ]
+          },
+          "read_on": {
+            "type": "string",
+            "description": "Date, YYYY-MM-DD."
+          }
+        }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "description": "What a participant goes through, in order, when the study is more than one task: the modeled tasks and whatever comes between them (rest, practice, a questionnaire). One entry per kind of session.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "description",
+          "order",
+          "evidence",
+          "reasoning",
+          "parts"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "The name the paper gives the session, or a plain one such as `recording session`."
+          },
+          "description": {
+            "type": "string",
+            "description": "One or two sentences: how long, how many times, where."
+          },
+          "order": {
+            "description": "How the order of the parts is set. fixed: the same for everyone. randomized: drawn for each participant. counterbalanced: balanced across participants. mixed: some parts fixed and others not; say which in the parts' notes. not_stated: the paper does not say.",
+            "enum": [
+              "",
+              "fixed",
+              "randomized",
+              "counterbalanced",
+              "mixed",
+              "not_stated"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/definitions/evidence"
+          },
+          "reasoning": {
+            "type": "string",
+            "description": "The coder's argument: why the passages give this answer, or why no passage is needed."
+          },
+          "parts": {
+            "type": "array",
+            "description": "The parts of the session in the order they are run, or in the order the paper lists them when the order varies.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "what",
+                "task_label",
+                "catalog_task",
+                "note"
+              ],
+              "properties": {
+                "what": {
+                  "type": "string",
+                  "description": "The part in a few words: `flanker task`, `rest, eyes open`, `questionnaire`."
+                },
+                "task_label": {
+                  "type": "string",
+                  "description": "The task_label of the entry under `tasks` that models this part, or empty when the part is not modeled in this file."
+                },
+                "catalog_task": {
+                  "type": "string",
+                  "pattern": "^(hedtsk_[a-z][a-z0-9_]*)?$",
+                  "description": "For a part not modeled in this file, the catalog task it is, if any: hedtsk_rest, hedtsk_take_questionnaire."
+                },
+                "note": {
+                  "type": "string",
+                  "description": "Duration, repeats, or how this part's place in the order is set."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/task"
+      }
+    }
+  },
+  "definitions": {
+    "basis": {
+      "description": "stated: a source says it; the evidence names which. inferred: it follows from what the sources say. assumed: the sources are silent and the default or the usual form was taken. Empty when the question is not answered.",
+      "enum": [
+        "",
+        "stated",
+        "inferred",
+        "assumed"
+      ]
+    },
+    "answer_one": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "basis",
+        "fit",
+        "evidence",
+        "reasoning"
+      ],
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "basis": {
+          "$ref": "#/definitions/basis"
+        },
+        "fit": {
+          "$ref": "#/definitions/fit"
+        },
+        "evidence": {
+          "$ref": "#/definitions/evidence"
+        },
+        "reasoning": {
+          "type": "string",
+          "description": "The coder's argument: why the passages give this answer, or why no passage is needed."
+        }
+      }
+    },
+    "answer_many": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "basis",
+        "fit",
+        "evidence",
+        "reasoning"
+      ],
+      "properties": {
+        "value": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "basis": {
+          "$ref": "#/definitions/basis"
+        },
+        "fit": {
+          "$ref": "#/definitions/fit"
+        },
+        "evidence": {
+          "$ref": "#/definitions/evidence"
+        },
+        "reasoning": {
+          "type": "string",
+          "description": "The coder's argument: why the passages give this answer, or why no passage is needed."
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_label",
+        "experiment",
+        "dataset_tasks",
+        "summary",
+        "game_type",
+        "rules",
+        "motivators",
+        "phases",
+        "task_facets",
+        "settings",
+        "material",
+        "combined_with",
+        "procedure",
+        "manipulations",
+        "measurements",
+        "catalog_match",
+        "processes",
+        "participants",
+        "recording",
+        "not_in_vocabulary",
+        "game_model_limits",
+        "notes"
+      ],
+      "properties": {
+        "task_label": {
+          "type": "string",
+          "description": "The name the paper gives the task."
+        },
+        "experiment": {
+          "type": "string",
+          "description": "Which experiment or session of the paper, when it has several."
+        },
+        "dataset_tasks": {
+          "type": "array",
+          "description": "The task labels of the paper's NEMAR datasets that this entry models. Empty when the task is in no dataset.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dataset_id",
+              "task_label",
+              "note"
+            ],
+            "properties": {
+              "dataset_id": {
+                "type": "string",
+                "description": "A NEMAR number listed under paper.datasets."
+              },
+              "task_label": {
+                "type": "string",
+                "description": "The BIDS task label, exactly as in the dataset; empty when the dataset has none."
+              },
+              "note": {
+                "type": "string",
+                "description": "What is not plain about the link, or empty."
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "string",
+          "description": "One or two sentences in plain language: what the participant did."
+        },
+        "game_type": {
+          "$ref": "#/definitions/answer_one"
+        },
+        "rules": {
+          "type": "object",
+          "description": "One answer for every rule question of the game type, defaults included.",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/answer_one"
+          }
+        },
+        "motivators": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "incentive",
+            "sign",
+            "earned_by",
+            "what",
+            "real"
+          ],
+          "properties": {
+            "incentive": {
+              "$ref": "#/definitions/answer_many"
+            },
+            "sign": {
+              "$ref": "#/definitions/answer_one"
+            },
+            "earned_by": {
+              "$ref": "#/definitions/answer_one"
+            },
+            "what": {
+              "$ref": "#/definitions/answer_many"
+            },
+            "real": {
+              "$ref": "#/definitions/answer_many"
+            }
+          }
+        },
+        "phases": {
+          "$ref": "#/definitions/answer_many"
+        },
+        "task_facets": {
+          "type": "object",
+          "description": "Facet -> the values present. An empty list means the facet has nothing to say for this task.",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/answer_many"
+          }
+        },
+        "settings": {
+          "type": "array",
+          "description": "The quantities the study chose, with their values.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "setting",
+              "value",
+              "unit",
+              "basis",
+              "evidence",
+              "reasoning"
+            ],
+            "properties": {
+              "setting": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string",
+                "description": "As the paper gives it: a number, a range, or a list of levels."
+              },
+              "unit": {
+                "type": "string"
+              },
+              "basis": {
+                "$ref": "#/definitions/basis"
+              },
+              "evidence": {
+                "$ref": "#/definitions/evidence"
+              },
+              "reasoning": {
+                "type": "string",
+                "description": "The coder's argument: why the passages give this answer, or why no passage is needed."
+              }
+            }
+          }
+        },
+        "material": {
+          "type": "string",
+          "description": "One sentence saying what the stimuli are."
+        },
+        "combined_with": {
+          "type": "array",
+          "description": "A second game played with the main one: a game type or a catalog task, and how the two combine.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "how",
+              "note"
+            ],
+            "properties": {
+              "game_type": {
+                "type": "string"
+              },
+              "task": {
+                "type": "string"
+              },
+              "how": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "procedure": {
+          "type": "array",
+          "description": "What the participant does, as ordered steps.",
+          "items": {
+            "$ref": "#/definitions/statement"
+          }
+        },
+        "manipulations": {
+          "type": "array",
+          "description": "What the experimenter varies: one variable per item, with its levels.",
+          "items": {
+            "$ref": "#/definitions/statement"
+          }
+        },
+        "measurements": {
+          "type": "array",
+          "description": "What is recorded: one measure per item.",
+          "items": {
+            "$ref": "#/definitions/statement"
+          }
+        },
+        "catalog_match": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "relation",
+            "hedtsk_id",
+            "hedvar_id",
+            "note"
+          ],
+          "properties": {
+            "relation": {
+              "description": "standard_form: the standard form of the catalog task. variant: a variant the catalog lists (give hedvar_id). new_variant: the catalog task's procedure, differing in a way no listed variant records. new_task: no catalog task has this procedure. unclear: not decided.",
+              "enum": [
+                "",
+                "standard_form",
+                "variant",
+                "new_variant",
+                "new_task",
+                "unclear"
+              ]
+            },
+            "hedtsk_id": {
+              "type": "string",
+              "pattern": "^(hedtsk_[a-z][a-z0-9_]*)?$"
+            },
+            "hedvar_id": {
+              "type": "string",
+              "pattern": "^(hedvar_[a-z][a-z0-9_]*)?$"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "process_id",
+              "source",
+              "evidence",
+              "reasoning"
+            ],
+            "properties": {
+              "process_id": {
+                "type": "string",
+                "pattern": "^(hed_[a-z][a-z0-9_]*)?$"
+              },
+              "source": {
+                "description": "authors: the paper says the task engages or measures it. catalog: the catalog links it to the matched task. coder: the coder's inference.",
+                "enum": [
+                  "",
+                  "authors",
+                  "catalog",
+                  "coder"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/definitions/evidence"
+              },
+              "reasoning": {
+                "type": "string",
+                "description": "The coder's argument: why the passages give this answer, or why no passage is needed."
+              }
+            }
+          }
+        },
+        "participants": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "n",
+            "description"
+          ],
+          "properties": {
+            "n": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "description": {
+              "type": "string",
+              "description": "Who took part, as the paper says: ages, groups, exclusions that matter."
+            }
+          }
+        },
+        "recording": {
+          "type": "array",
+          "description": "What was recorded besides behavior, in the paper's terms: EEG, fMRI, MEG, eye tracking, skin conductance.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "not_in_vocabulary": {
+          "type": "array",
+          "description": "What the vocabulary could not say. Each entry is a candidate for data/vocabulary_candidates.json.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "part",
+              "proposed",
+              "description",
+              "evidence",
+              "reasoning"
+            ],
+            "properties": {
+              "part": {
+                "type": "string",
+                "description": "Where the value would go: game_type, a rule, a motivator question, phases, a facet, settings, combined_with."
+              },
+              "proposed": {
+                "type": "string",
+                "description": "A proposed name for the value, snake_case."
+              },
+              "description": {
+                "type": "string"
+              },
+              "evidence": {
+                "$ref": "#/definitions/evidence"
+              },
+              "reasoning": {
+                "type": "string",
+                "description": "The coder's argument: why the passages give this answer, or why no passage is needed."
+              }
+            }
+          }
+        },
+        "game_model_limits": {
+          "type": "string",
+          "description": "Two to four sentences on what the game model does not say about this task, or says only roughly. Empty when there is nothing to report. What the paper leaves unstated goes under notes."
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "fit": {
+      "description": "How well the vocabulary says it. exact: the value means what the study did. nearest: the closest value, which does not quite fit. none: no value fits, and the value is left empty. nearest and none need a row under not_in_vocabulary that names this part.",
+      "enum": [
+        "",
+        "exact",
+        "nearest",
+        "none"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "description": "The passages the answer rests on, one entry per passage.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "where",
+          "quote"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "The id of an entry under `sources`."
+          },
+          "where": {
+            "type": "string",
+            "description": "Where in the source: section, paragraph, table, figure caption, file name."
+          },
+          "quote": {
+            "type": "string",
+            "description": "The passage, copied exactly. `...` marks words left out. Empty when `where` points to a table or a figure."
+          }
+        }
+      }
+    },
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "basis",
+        "evidence",
+        "reasoning"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "basis": {
+          "$ref": "#/definitions/basis"
+        },
+        "evidence": {
+          "$ref": "#/definitions/evidence"
+        },
+        "reasoning": {
+          "type": "string",
+          "description": "The coder's argument: why the passages give this answer, or why no passage is needed."
+        }
+      }
+    }
+  }
+}

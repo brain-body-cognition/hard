@@ -1,0 +1,9 @@
+{
+  "title": "Illustrative choice experiment",
+  "design": "Both conditions for each participant",
+  "measurements": {
+    "response_time_ms": "Response latency in milliseconds",
+    "correct": "Source-coded 1 correct, 0 incorrect"
+  },
+  "licence": "Synthetic tutorial data"
+}

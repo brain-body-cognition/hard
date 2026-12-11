@@ -1,0 +1,37 @@
+{
+  "version": "1",
+  "applies_to": ["assertions.entity_key", "derivation_inputs.entity_key", "derived_fields.entity_key"],
+  "exact_key": "Complete primary key for a canonical entity; unique, actual native record key for a new field declaration.",
+  "scoped_key": {
+    "type": "object",
+    "required": ["$scope"],
+    "additionalProperties": false,
+    "properties": {
+      "$scope": {
+        "type": "object",
+        "description": "Conjunction of equality predicates on real columns of the named relation. Empty object means all rows.",
+        "additionalProperties": {"type": ["string", "number", "boolean", "null"]}
+      }
+    }
+  },
+  "source_origins": {
+    "source_recorded": "The source records an observation as acquired.",
+    "source_reported": "The source reports a quantity, result or stated attribute.",
+    "source_derived": "The original researchers computed or processed this quantity before distributing it.",
+    "source_unspecified": "The field is present in an identified source; its measurement/processing history is unknown.",
+    "correction_evidence": "Exact-row source evidence and original value for a correction; the corrected value is the target field."
+  },
+  "archive_activities": {
+    "harmonised": "Changes of representation, coding, units or evidenced calibration that preserve the operational meaning.",
+    "derived": "An archive calculation or estimate; identify input records, software and parameters when available.",
+    "corrected": "Evidence-based change to an erroneous value or withholding of an invalid value; exact row and accepted correction evidence required."
+  },
+  "storage": {
+    "source_origins": "assertions.method with native HED evidence and basis retained unchanged",
+    "archive_activities": "derivations.activity_type with derivation_inputs and derived_fields",
+    "field_metadata": "field_definitions",
+    "source_measurement_mapping": "measurement_sources"
+  },
+  "query": "field_provenance",
+  "missing_provenance": "No declaration means unknown, not recorded or directly acquired."
+}

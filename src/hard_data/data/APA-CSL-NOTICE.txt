@@ -1,0 +1,5 @@
+APA Style 7th edition (apa.csl), Citation Style Language styles repository.
+Copyright and authorship as declared in the unmodified style.
+Licensed CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+Source: https://github.com/citation-style-language/styles/blob/master/apa.csl
+Pinned Git blob: d663d1e1b728c5fbc70dea233e1c0d09121e8909

@@ -1,0 +1,9 @@
+participant	condition	stimulus	response_time_ms	correct
+01	congruent	A	430	1
+01	incongruent	B	560	1
+02	congruent	C	470	1
+02	incongruent	D	620	0
+01	congruent	E	450	1
+01	incongruent	F	580	1
+02	congruent	G	490	1
+02	incongruent	H	600	1

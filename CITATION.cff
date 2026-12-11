@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: Please cite HaRD when using the software or specification in research.
+type: software
+title: "HaRD: Harmonised Research Data"
+version: 0.3.0
+authors:
+  - family-names: Lindsay
+    given-names: Shane
+    affiliation: University of Hull
+license: MIT
+repository-code: https://github.com/brain-body-cognition/hard

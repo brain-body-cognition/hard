@@ -1,0 +1,6 @@
+include README.md LICENSE CITATION.cff
+recursive-include docs *.md *.json
+recursive-include src/hard_data/data *.json *.txt *.csl
+recursive-include examples *.py *.tsv *.csv *.json *.sql *.R *.qmd
+recursive-include tools *.py
+recursive-include tests/fixtures *.json

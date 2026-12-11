@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harmonised-research-data"
+version = "0.3.0"
+description = "Harmonised Research Data: shared research archive schema and tools"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Shane Lindsay"}]
+requires-python = ">=3.10"
+dependencies = ["pyarrow>=15","duckdb>=1.1","jsonschema>=4.18"]
+
+[project.urls]
+Homepage = "https://github.com/brain-body-cognition/hard"
+Documentation = "https://github.com/brain-body-cognition/hard/tree/main/docs"
+Repository = "https://github.com/brain-body-cognition/hard"
+Issues = "https://github.com/brain-body-cognition/hard/issues"
+
+[project.optional-dependencies]
+remote = ["huggingface-hub>=0.23"]
+test = ["pytest>=8","build>=1","scipy>=1.10","PyYAML>=6"]
+edf = ["edfio>=0.4.18"]
+wfdb = ["wfdb>=4.1,<7"]
+labchart = ["adichtion>=1.1,<1.3"]
+readers = ["edfio>=0.4.18","wfdb>=4.1,<7","adichtion>=1.1,<1.3"]
+
+[project.scripts]
+hard-data = "hard_data.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hard_data = ["data/*.json","data/*.txt","data/*.csl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
