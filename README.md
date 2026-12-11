@@ -58,21 +58,15 @@ hard-data export choice-archive --table behaviour_trials --output trials.csv
 
 CSV contains headers but does not preserve Parquet data types or reliably distinguish missing values from empty strings. The [adapter toolkit](docs/adapter-toolkit.md#export-to-csv) also covers standalone Parquet files and SQL queries.
 
-## Research archives built with HaRD
+## Companion projects
 
-### [HERA](https://github.com/brain-body-cognition/hera)
+HERA and HARP illustrate the extensibility of HaRD: a fixation and a breath are different observations, but their study, participant, measurement and source information follow the same conventions. GenMA uses this evidence for statistical synthesis.
 
-HERA harmonises reading and eye-tracking research across languages. It links words, texts, fixations and other eye movements to readers, experimental conditions and learning outcomes. The common archive structure makes it possible to ask questions about reading across laboratories and languages.
-
-### [HARP](https://github.com/brain-body-cognition/harp)
-
-HARP harmonises respiratory physiology across instruments and studies. It preserves continuous signals at their native sampling rates, links them to breath cycles and experimental events, and supports research on individual differences and how breathing responds to cognitive demands.
-
-HERA and HARP illustrate the extensibility of the format: a fixation and a breath are different observations, but their study, participant, measurement and source information follow the same conventions.
-
-## Analyse evidence with GenMA
-
-[GenMA](https://github.com/brain-body-cognition/GenMA) uses HaRD as an input and output format for generative meta-analysis. It can fit compatible summary results, including those from papers with incomplete statistical reporting, and save the synthesis estimates to a new HaRD dataset for subsequent analyses.
+| Project | Purpose |
+| --- | --- |
+| <a href="https://github.com/brain-body-cognition/hera"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/hera/main/docs/assets/logos/hera-lockup-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/brain-body-cognition/hera/main/docs/assets/logos/hera-lockup-light.svg"><img src="https://raw.githubusercontent.com/brain-body-cognition/hera/main/docs/assets/logos/hera-lockup-light.svg" width="116" alt="HERA"></picture></a> | Harmonises reading and eye-tracking research across languages. Links words, texts, fixations and other eye movements to readers, experimental conditions and learning outcomes. |
+| <a href="https://github.com/brain-body-cognition/harp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-light.svg"><img src="https://raw.githubusercontent.com/brain-body-cognition/harp/main/docs/assets/logos/harp-lockup-light.svg" width="116" alt="HARP"></picture></a> | Harmonises respiratory physiology across instruments and studies. Preserves continuous signals at their native sampling rates and links them to breath cycles and experimental events. |
+| <a href="https://github.com/brain-body-cognition/GenMA"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/GenMA/main/docs/assets/logos/genma-lockup-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/brain-body-cognition/GenMA/main/docs/assets/logos/genma-lockup-light.svg"><img src="https://raw.githubusercontent.com/brain-body-cognition/GenMA/main/docs/assets/logos/genma-lockup-light.svg" width="116" alt="GenMA"></picture></a> | Uses HaRD as an input and output format for generative meta-analysis. Fits compatible summary results, including incomplete statistical reports, and saves synthesis estimates for further analyses. |
 
 ## Design and documentation
 
