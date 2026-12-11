@@ -1,5 +1,11 @@
 # HaRD — Harmonised Research Data
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logos/hard-icon-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/logos/hard-icon-light.svg">
+  <img alt="HaRD logo" src="docs/assets/logos/hard-icon-light.svg" width="64">
+</picture>
+
 **A common data format for cumulative scientific research.**
 
 To reproduce an analysis, test a different explanation or combine findings across studies, researchers often have to reconstruct the evidence from papers, repositories and analysis scripts. Even when original data are available, the measurements, experimental designs and statistical results may be described in quite different ways.
