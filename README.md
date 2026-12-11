@@ -4,13 +4,11 @@
   <img alt="HaRD" src="https://raw.githubusercontent.com/brain-body-cognition/hard/main/docs/assets/logos/hard-lockup-light.svg" width="220">
 </picture>
 
-# Harmonised Research Data
-
 **A common data format for cumulative scientific research.**
 
 To reproduce an analysis, test a different explanation or combine findings across studies, researchers often have to reconstruct the evidence from papers, repositories and analysis scripts. Even when original data are available, the measurements, experimental designs and statistical results may be described in quite different ways.
 
-HaRD is a research data specification and toolkit designed to make this work cumulative. It brings original observations, experimental design, study and sample information, published statistics and calculated results into a common set of linked tables. Researchers can use the same format for a single experiment or a collection of studies, and bring those datasets together later while retaining the scientific context needed to assess comparability.
+HaRD (Harmonised Research Data) is a research data specification and toolkit designed to make this work cumulative. It brings original observations, experimental design, study and sample information, published statistics and calculated results into a common set of linked tables. Researchers can use the same format for a single experiment or a collection of studies, and bring those datasets together later while retaining the scientific context needed to assess comparability.
 
 Consider a question about learning unfamiliar words. One study shares every response from its experiment; another reports means and standard deviations; a third reports only a signed *t* statistic. HaRD retains the evidence each study provides and links it to the comparison it addresses. An original reported result, an attempt to reproduce it, and a result from a different analysis of the same experiment can live alongside one another. This makes the history of scientific evidence accessible to researchers and analysis tools.
 
