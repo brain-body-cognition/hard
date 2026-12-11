@@ -1,10 +1,10 @@
-# HaRD — Harmonised Research Data
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logos/hard-icon-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/logos/hard-icon-light.svg">
-  <img alt="HaRD logo" src="docs/assets/logos/hard-icon-light.svg" width="64">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/brain-body-cognition/hard/main/docs/assets/logos/hard-lockup-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/brain-body-cognition/hard/main/docs/assets/logos/hard-lockup-light.svg">
+  <img alt="HaRD" src="https://raw.githubusercontent.com/brain-body-cognition/hard/main/docs/assets/logos/hard-lockup-light.svg" width="220">
 </picture>
+
+# Harmonised Research Data
 
 **A common data format for cumulative scientific research.**
 
